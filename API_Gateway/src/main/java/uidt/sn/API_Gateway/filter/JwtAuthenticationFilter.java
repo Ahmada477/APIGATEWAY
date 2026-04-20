@@ -12,7 +12,6 @@ import uidt.sn.API_Gateway.security.JwtUtil;
 
 @Component
 public class JwtAuthenticationFilter implements GlobalFilter {
-
     @Autowired
     private JwtUtil jwtUtil;
 
