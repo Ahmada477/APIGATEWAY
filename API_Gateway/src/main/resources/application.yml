@@ -1,10 +1,7 @@
-server:
-  port: 8080
-
-jwt:
-  secret: my-super-secret-key
-
 spring:
+  application:
+    name: API_Gateway
+
   cloud:
     gateway:
       routes:
@@ -33,3 +30,15 @@ spring:
           uri: http://localhost:8085
           predicates:
             - Path=/logistics/**
+
+server:
+  port: 8080
+
+jwt:
+  secret: c3VwZXItc2VjcmV0LWtleS0yMDI2LWV2ZW50LWFwcC1taWNyb3NlcnZpY2Vz
+  access-expiration: 900000
+  refresh-expiration: 604800000
+
+eureka:
+  client:
+    enabled: false
