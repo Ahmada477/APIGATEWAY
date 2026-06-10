@@ -4,16 +4,15 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.security.SecurityProperties;
 import org.springframework.stereotype.Component;
-<<<<<<< HEAD
-import java.nio.charset.StandardCharsets;
-import java.security.Key;
-=======
 
 import javax.crypto.SecretKey;
 import java.util.Base64;
 import java.util.Date;
->>>>>>> 6f0f4ca (mes modifications locales)
+import java.util.HashMap;
+import java.util.Map;
+
 
 @Component
 public class JwtUtil {
@@ -38,8 +37,17 @@ public class JwtUtil {
         }
     }
 
+
     public boolean isTokenExpired(String token) {
         return extractClaims(token).getExpiration().before(new Date());
+    }
+    public boolean isValid(String token) {
+        try {
+            extractClaims(token);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public String getUsername(String token) {

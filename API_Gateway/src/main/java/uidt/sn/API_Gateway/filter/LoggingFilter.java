@@ -1,11 +1,8 @@
 package uidt.sn.API_Gateway.filter;
 
-<<<<<<< HEAD
-=======
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
->>>>>>> 6f0f4ca (mes modifications locales)
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.core.Ordered;
 import org.springframework.stereotype.Component;
